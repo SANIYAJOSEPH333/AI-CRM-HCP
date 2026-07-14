@@ -1,19 +1,22 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from agents.crm_agent import summarize_interaction
+from ai.langgraph_agent import run_ai
 
-router = APIRouter(prefix="/ai", tags=["AI"])
+router = APIRouter(
+    prefix="/ai",
+    tags=["AI Assistant"]
+)
 
 
-class SummaryRequest(BaseModel):
-    text: str
+class AIRequest(BaseModel):
+    query: str
 
 
-@router.post("/summarize")
-def summarize(data: SummaryRequest):
-    summary = summarize_interaction(data.text)
+@router.post("/chat")
+def chat(request: AIRequest):
+    response = run_ai(request.query)
 
     return {
-        "summary": summary
+        "response": response
     }
